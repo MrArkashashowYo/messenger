@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.o
+*.so
+*.egg
+
+# Virtual Environment
+venv/
+.venv/
+.mypy_cache/
+
+# Database
+*.sqlite3
+db.sqlite3 # Если вы используете SQLite базу данных
