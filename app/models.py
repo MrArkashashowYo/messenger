@@ -7,17 +7,12 @@ class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String, unique=True, index=True)
+    email = Column(String, unique=True, index=True)
     hashed_password = Column(String)
-    
-    messages = relationship("Message", back_populates="sender")
+    messages_sent = relationship("Message", foreign_keys="Message.sender_id", back_populates="sender")
+    messages_received = relationship("Message", foreign_keys="Message.receiver_id", back_populates="receiver")
 
-class Chat(Base):
-    __tablename__ = "chats"
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String)
-    is_group = Column(Boolean, default=False)
-    
-    messages = relationship("Message", back_populates="chat")
+
 
 class Message(Base):
     __tablename__ = "messages"
@@ -27,7 +22,7 @@ class Message(Base):
     is_pinned = Column(Boolean, default=False)
     
     sender_id = Column(Integer, ForeignKey("users.id"))
-    chat_id = Column(Integer, ForeignKey("chats.id"))
+    receiver_id = Column(Integer, ForeignKey("users.id"))
     
-    sender = relationship("User", back_populates="messages")
-    chat = relationship("Chat", back_populates="messages")
+    sender = relationship("User", foreign_keys=[sender_id], back_populates="messages_sent")
+    receiver = relationship("User", foreign_keys=[receiver_id], back_populates="messages_received")
