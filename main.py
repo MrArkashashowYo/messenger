@@ -8,7 +8,7 @@ from fastapi import APIRouter, Response, status
 from pydantic import BaseModel
 from app.database import get_session, User  # предположим, есть модель User и функции
 from app.services import auth_service
-
+from app.models import User
 from datetime import datetime, timedelta
 
 # Автоматически создаем таблицы в БД (SQLite)
