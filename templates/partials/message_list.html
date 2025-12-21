@@ -1,0 +1,6 @@
+{% for msg in messages %}
+<div class="message {% if msg.sender_id == current_user_id %}my-message{% else %}other-message{% endif %}">
+    <p>{{ msg.content }}</p>
+    <small>{{ msg.timestamp }}</small>
+</div>
+{% endfor %}
