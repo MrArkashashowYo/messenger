@@ -1,29 +1,31 @@
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
+# from fastapi.templating import Jinja2Templates
 from app.database import engine, Base
-from app.routers import auth, chat # Здесь мы подключаем роутеры (ваши 6 человек)
+from app.routers import auth, chat  # Теперь это правильно!
 import jwt
 from fastapi import APIRouter, Response, status
 from pydantic import BaseModel
-from app.database import get_session, User  # предположим, есть модель User и функции
+from app.database import get_db # Или get_session, в зависимости от того, что у вас есть
+from app.models import User, Message # <<< ДОБАВИТЬ: Реальные модели
 from app.services import auth_service
-from app.models import User
 from datetime import datetime, timedelta
-
+from app.routers import messages # <<< ДОБАВИТЬ
+# from pathlib import Path # <<< Добавляем импорт
 # Автоматически создаем таблицы в БД (SQLite)
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
-
+# BASE_DIR = Path(__file__).resolve().parent
 # Подключаем Jinja2 для рендеринга HTML
-templates = Jinja2Templates(directory="templates")
+# templates = Jinja2Templates(directory=str(BASE_DIR / "templates")) # <<< ИСПРАВЛЕНИЕ
 
 # Подключаем статику (CSS, картинки)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Подключаем маршруты
 app.include_router(auth.router)
+app.include_router(messages.router) # <<< ДОБАВИТЬ (после app.include_router(auth.router))
 app.include_router(chat.router)
 
 # Главная страница, которая редиректит на вход

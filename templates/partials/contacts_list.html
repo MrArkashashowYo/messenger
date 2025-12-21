@@ -1,0 +1,6 @@
+<ul class="contacts-list">
+{% for user in users %}
+    <li hx-get="/api/messages/fragment/{{ user.id }}" hx-target="#chat-container" hx-trigger="click">
+        {{ user.username }} </li>
+{% endfor %}
+</ul>
